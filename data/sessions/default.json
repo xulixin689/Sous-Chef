@@ -1,0 +1,51 @@
+{
+  "user_id": "default",
+  "current_dishes": [],
+  "plan_state": "No active plan yet",
+  "recent_turns": [
+    {
+      "role": "user",
+      "text": "I don't like cooking lamb. I overcooked it several times."
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "i maybe also have gluten allergy"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "I might also have gluten allergy"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "I don't like beef. I have beef allergy"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "I'm allergic to beef"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    }
+  ],
+  "partial_outputs": [],
+  "active_timers": [],
+  "equipment_state": "not yet set",
+  "interrupt_history": []
+}

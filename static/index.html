@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anytime AI Sous-Chef</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel chat-panel">
+        <div class="panel-header">
+          <h1>Chat</h1>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            name="message"
+            placeholder="Tell your sous-chef what you want to cook..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-header">
+          <h2>Activity</h2>
+        </div>
+        <ul id="activity-log" class="activity-log"></ul>
+        <div class="rag-debug">
+          <h3>RAG Debug</h3>
+          <form id="rag-debug-form" class="rag-debug-form">
+            <select id="rag-corpus">
+              <option value="recipes">Recipes</option>
+              <option value="techniques">Techniques</option>
+            </select>
+            <input
+              id="rag-query"
+              type="text"
+              placeholder="Try: roast chicken oven timing"
+              autocomplete="off"
+            />
+            <button type="submit">Retrieve</button>
+          </form>
+          <div id="rag-results" class="rag-results">
+            No retrieval results yet.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel plan-panel">
+        <div class="panel-header">
+          <h2>Plan</h2>
+        </div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th>Stage</th>
+              <th>Status</th>
+              <th>Timer</th>
+              <th>Equipment</th>
+            </tr>
+          </thead>
+          <tbody id="plan-body">
+            <tr>
+              <td colspan="5">No active plan yet</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="memory-inspector">
+          <h3>Memory Inspector</h3>
+          <button id="memory-inspector-button" type="button">
+            What do you know about me?
+          </button>
+          <pre id="memory-summary" class="memory-summary">
+            Memory inspector not requested yet.
+          </pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "user_id": "default",
+  "dietary_restrictions": [],
+  "allergies": [
+    "beef"
+  ],
+  "equipment": [],
+  "skill_level": null,
+  "stable_preferences": [
+    "does not like beef"
+  ],
+  "memory_sources": [
+    {
+      "user_id": "default",
+      "field_name": "stable_preferences",
+      "value": "does not like beef",
+      "source": "stated_by_user",
+      "confidence": 1.0,
+      "timestamp": "2026-05-20T22:51:55.034739+00:00"
+    },
+    {
+      "user_id": "default",
+      "field_name": "allergies",
+      "value": "beef",
+      "source": "stated_by_user",
+      "confidence": 1.0,
+      "timestamp": "2026-05-20T22:52:08.488466+00:00"
+    }
+  ]
+}
