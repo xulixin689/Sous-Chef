@@ -26,8 +26,8 @@ def inspect_memory(user_id: str, store: MemoryStore | None = None) -> str:
         "Current Session",
         f"- Recent turns: {len(session.recent_turns)}",
         f"- Active dishes: {_format_inline_list(session.current_dishes)}",
-        f"- Active timers: {_format_inline_list(session.active_timers)}",
-        f"- Equipment state: {_format_equipment_state(session.equipment_state)}",
+        f"- Active timers: {_format_active_timers(session)}",
+        f"- Equipment state: {_format_equipment_summary(session)}",
     ]
     return "\n".join(lines)
 
@@ -49,6 +49,33 @@ def _format_equipment_state(value: str) -> str:
     if not value or value == "not yet set":
         return "N/A"
     return value
+
+
+def _format_active_timers(session) -> str:
+    if session.timers:
+        visible_timers = [
+            f"{timer.name} ({timer.status}, {timer.remaining_seconds}s left)"
+            for timer in session.timers
+            if timer.status in {"running", "done"}
+        ]
+        if visible_timers:
+            return ", ".join(visible_timers)
+    return _format_inline_list(session.active_timers)
+
+
+def _format_equipment_summary(session) -> str:
+    oven = session.equipment.oven
+    occupied_burners = [str(burner.burner_id) for burner in session.equipment.burners if burner.status == "occupied"]
+
+    if oven.status == "free" and not occupied_burners:
+        return _format_equipment_state(session.equipment_state)
+
+    parts: list[str] = []
+    if oven.status != "free":
+        parts.append(f"oven {oven.status}" + (f" at {oven.temp_f}F" if oven.temp_f else ""))
+    if occupied_burners:
+        parts.append(f"occupied burners: {', '.join(occupied_burners)}")
+    return "; ".join(parts) if parts else _format_equipment_state(session.equipment_state)
 
 
 def _sentence_case(value: str) -> str:

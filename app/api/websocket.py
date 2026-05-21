@@ -10,18 +10,47 @@ from app.core.events import (
     error_event,
     memory_summary_event,
     rag_results_event,
+    tool_result_event,
     token_event,
 )
 from app.core.session_manager import session_manager
 from app.memory import MemorySourceEntry, extract_memory_updates, inspect_memory
 from app.memory.schemas import LongTermUserMemory, UserProfileMemory
 from app.rag.retriever import LexicalRetriever
-from app.schemas import ClientMessage, DebugRetrieveMessage, UserMessage
+from app.schemas import (
+    ClientMessage,
+    DebugCancelTimerMessage,
+    DebugFreeBurnerMessage,
+    DebugFreeOvenMessage,
+    DebugOccupyBurnerMessage,
+    DebugQueryEquipmentMessage,
+    DebugQueryTimersMessage,
+    DebugRetrieveMessage,
+    DebugSetBurnerCountMessage,
+    DebugSetOvenMessage,
+    DebugStartTimerMessage,
+    UserMessage,
+)
+from app.tools import (
+    cancel_timer,
+    free_burner,
+    free_oven,
+    occupy_burner,
+    query_equipment,
+    query_timers,
+    refresh_timers,
+    retrieve_recipes_tool,
+    retrieve_techniques_tool,
+    set_retriever as set_tool_retriever,
+    set_burner_count,
+    set_oven,
+    start_timer,
+)
+from app.tools.schemas import ToolResult
 
 
 router = APIRouter()
 client_message_adapter = TypeAdapter(ClientMessage)
-rag_retriever = LexicalRetriever()
 
 
 def _split_for_streaming(text: str) -> list[str]:
@@ -30,8 +59,7 @@ def _split_for_streaming(text: str) -> list[str]:
 
 
 def set_rag_retriever(retriever: LexicalRetriever) -> None:
-    global rag_retriever
-    rag_retriever = retriever
+    set_tool_retriever(retriever)
 
 
 @router.websocket("/ws/{user_id}")
@@ -52,24 +80,87 @@ async def websocket_endpoint(websocket: WebSocket, user_id: str) -> None:
                 continue
 
             if isinstance(message, DebugRetrieveMessage):
-                rag_retriever.reload()
-                results = rag_retriever.retrieve(message.corpus, message.query, top_k=5)
-                await websocket.send_json(
-                    activity_event(
-                        f"[RAG] Retrieved {len(results)} chunks from {message.corpus} for query: {message.query}"
-                    )
+                result = (
+                    retrieve_recipes_tool(message.query, top_k=5)
+                    if message.corpus == "recipes"
+                    else retrieve_techniques_tool(message.query, top_k=5)
                 )
-                await websocket.send_json(
-                    rag_results_event(
-                        message.corpus,
-                        [result.model_dump(mode="json") for result in results],
-                    )
+                await _emit_tool_result(websocket, result)
+                await websocket.send_json(rag_results_event(message.corpus, result.data["results"]))
+                continue
+
+            if isinstance(message, DebugStartTimerMessage):
+                await _emit_tool_result(
+                    websocket,
+                    start_timer(
+                        user_id,
+                        message.name,
+                        message.duration_seconds,
+                        dish_id=message.dish_id,
+                        step_id=message.step_id,
+                        step_label=message.step_label,
+                    ),
                 )
+                continue
+
+            if isinstance(message, DebugQueryTimersMessage):
+                await _emit_tool_result(websocket, query_timers(user_id))
+                continue
+
+            if isinstance(message, DebugCancelTimerMessage):
+                await _emit_tool_result(websocket, cancel_timer(user_id, message.timer_id))
+                continue
+
+            if isinstance(message, DebugSetOvenMessage):
+                await _emit_tool_result(
+                    websocket,
+                    set_oven(
+                        user_id,
+                        message.status,
+                        temp_f=message.temp_f,
+                        dish_id=message.dish_id,
+                        step_id=message.step_id,
+                        step_label=message.step_label,
+                    ),
+                )
+                continue
+
+            if isinstance(message, DebugFreeOvenMessage):
+                await _emit_tool_result(websocket, free_oven(user_id))
+                continue
+
+            if isinstance(message, DebugOccupyBurnerMessage):
+                await _emit_tool_result(
+                    websocket,
+                    occupy_burner(
+                        user_id,
+                        message.burner_id,
+                        dish_id=message.dish_id,
+                        step_id=message.step_id,
+                        step_label=message.step_label,
+                    ),
+                )
+                continue
+
+            if isinstance(message, DebugFreeBurnerMessage):
+                await _emit_tool_result(websocket, free_burner(user_id, message.burner_id))
+                continue
+
+            if isinstance(message, DebugSetBurnerCountMessage):
+                await _emit_tool_result(websocket, set_burner_count(user_id, message.count))
+                continue
+
+            if isinstance(message, DebugQueryEquipmentMessage):
+                await _emit_tool_result(websocket, query_equipment(user_id))
                 continue
 
             if not isinstance(message, UserMessage):
                 await websocket.send_json(error_event("Unsupported message type"))
                 continue
+
+            timer_refresh_result = refresh_timers(user_id)
+            for activity in timer_refresh_result.activity_messages:
+                await websocket.send_json(activity_event(activity))
 
             session_manager.append_turn(user_id, "user", message.text)
             await websocket.send_json(activity_event("[System] Received user message"))
@@ -186,3 +277,9 @@ def _append_unique(items: list[str], value: str) -> bool:
         return False
     items.append(value)
     return True
+
+
+async def _emit_tool_result(websocket: WebSocket, result: ToolResult) -> None:
+    for message in result.activity_messages:
+        await websocket.send_json(activity_event(message))
+    await websocket.send_json(tool_result_event(result.model_dump(mode="json")))

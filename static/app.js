@@ -8,6 +8,15 @@ const ragDebugForm = document.getElementById("rag-debug-form");
 const ragCorpus = document.getElementById("rag-corpus");
 const ragQuery = document.getElementById("rag-query");
 const ragResults = document.getElementById("rag-results");
+const toolResult = document.getElementById("tool-result");
+const toolStartTimer = document.getElementById("tool-start-timer");
+const toolQueryTimers = document.getElementById("tool-query-timers");
+const toolSetOven = document.getElementById("tool-set-oven");
+const toolFreeOven = document.getElementById("tool-free-oven");
+const toolOccupyBurner = document.getElementById("tool-occupy-burner");
+const toolFreeBurner = document.getElementById("tool-free-burner");
+const toolSetBurners = document.getElementById("tool-set-burners");
+const toolQueryEquipment = document.getElementById("tool-query-equipment");
 
 const socket = new WebSocket("ws://localhost:8000/ws/default");
 
@@ -101,6 +110,11 @@ socket.addEventListener("message", (event) => {
     return;
   }
 
+  if (payload.type === "tool_result") {
+    toolResult.textContent = JSON.stringify(payload.result, null, 2);
+    return;
+  }
+
   if (payload.type === "error") {
     appendActivity(`[Error] ${payload.message}`);
   }
@@ -140,4 +154,62 @@ ragDebugForm.addEventListener("submit", (event) => {
       query,
     })
   );
+});
+
+toolStartTimer.addEventListener("click", () => {
+  socket.send(
+    JSON.stringify({
+      type: "debug_start_timer",
+      name: "pasta boiling",
+      duration_seconds: 10,
+      dish_id: "pasta",
+      step_id: "step_007",
+      step_label: "Boil pasta",
+    })
+  );
+});
+
+toolQueryTimers.addEventListener("click", () => {
+  socket.send(JSON.stringify({ type: "debug_query_timers" }));
+});
+
+toolSetOven.addEventListener("click", () => {
+  socket.send(
+    JSON.stringify({
+      type: "debug_set_oven",
+      status: "preheating",
+      temp_f: 425,
+      dish_id: "roast_chicken",
+      step_id: "step_004",
+      step_label: "Preheat oven",
+    })
+  );
+});
+
+toolFreeOven.addEventListener("click", () => {
+  socket.send(JSON.stringify({ type: "debug_free_oven" }));
+});
+
+toolOccupyBurner.addEventListener("click", () => {
+  socket.send(
+    JSON.stringify({
+      type: "debug_occupy_burner",
+      burner_id: 1,
+      dish_id: "pasta",
+      step_id: "step_007",
+      step_label: "Boil pasta",
+    })
+  );
+});
+
+toolFreeBurner.addEventListener("click", () => {
+  socket.send(JSON.stringify({ type: "debug_free_burner", burner_id: 1 }));
+});
+
+toolSetBurners.addEventListener("click", () => {
+  socket.send(JSON.stringify({ type: "debug_set_burner_count", count: 2 }));
+});
+
+toolQueryEquipment.addEventListener("click", () => {
+  socket.send(JSON.stringify({ type: "debug_query_equipment" }));
 });

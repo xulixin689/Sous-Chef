@@ -244,6 +244,47 @@ body {
   font: inherit;
 }
 
+.tool-debug {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-debug h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tool-debug-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-debug-buttons button {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: #926f49;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tool-result {
+  min-height: 72px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #faf5ee;
+  color: var(--muted);
+  white-space: pre-wrap;
+  font: inherit;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     grid-template-columns: 1fr;

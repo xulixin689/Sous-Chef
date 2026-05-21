@@ -21,6 +21,10 @@ def rag_results_event(corpus: str, results: list[dict[str, Any]]) -> dict[str, A
     return {"type": "rag_results", "corpus": corpus, "results": results}
 
 
+def tool_result_event(result: dict[str, Any]) -> dict[str, Any]:
+    return {"type": "tool_result", "result": result}
+
+
 def done_event() -> dict[str, str]:
     return {"type": "done"}
 

@@ -5,22 +5,6 @@
   "recent_turns": [
     {
       "role": "user",
-      "text": "I don't like cooking lamb. I overcooked it several times."
-    },
-    {
-      "role": "assistant",
-      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
-    },
-    {
-      "role": "user",
-      "text": "i maybe also have gluten allergy"
-    },
-    {
-      "role": "assistant",
-      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
-    },
-    {
-      "role": "user",
       "text": "I might also have gluten allergy"
     },
     {
@@ -42,10 +26,93 @@
     {
       "role": "assistant",
       "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "I have lamb allergy"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
+    },
+    {
+      "role": "user",
+      "text": "I'm allergic to lamb"
+    },
+    {
+      "role": "assistant",
+      "text": "I received your request. In the next steps, I will plan dishes, retrieve recipes, update timers, and guide you through cooking."
     }
   ],
   "partial_outputs": [],
-  "active_timers": [],
-  "equipment_state": "not yet set",
-  "interrupt_history": []
+  "active_timers": [
+    "pasta boiling (done, 0s left)",
+    "pasta boiling (done, 0s left)",
+    "pasta boiling (running, 3s left)"
+  ],
+  "equipment_state": "occupied burners: 1",
+  "interrupt_history": [],
+  "timers": [
+    {
+      "timer_id": "98c265a1",
+      "name": "pasta boiling",
+      "dish_id": "pasta",
+      "step_id": "step_007",
+      "step_label": "Boil pasta",
+      "duration_seconds": 10,
+      "start_time_epoch": 1779321886.9169917,
+      "status": "done",
+      "remaining_seconds": 0
+    },
+    {
+      "timer_id": "2a223cf5",
+      "name": "pasta boiling",
+      "dish_id": "pasta",
+      "step_id": "step_007",
+      "step_label": "Boil pasta",
+      "duration_seconds": 10,
+      "start_time_epoch": 1779323265.1873024,
+      "status": "done",
+      "remaining_seconds": 0
+    },
+    {
+      "timer_id": "2ca45c9b",
+      "name": "pasta boiling",
+      "dish_id": "pasta",
+      "step_id": "step_007",
+      "step_label": "Boil pasta",
+      "duration_seconds": 10,
+      "start_time_epoch": 1779323275.6283047,
+      "status": "running",
+      "remaining_seconds": 3
+    }
+  ],
+  "equipment": {
+    "oven": {
+      "status": "free",
+      "temp_f": null,
+      "dish_id": null,
+      "step_id": null,
+      "step_label": null,
+      "since_epoch": 1779321920.531466
+    },
+    "burners": [
+      {
+        "burner_id": 1,
+        "status": "occupied",
+        "dish_id": "pasta",
+        "step_id": "step_007",
+        "step_label": "Boil pasta",
+        "since_epoch": 1779323298.8255208
+      },
+      {
+        "burner_id": 2,
+        "status": "free",
+        "dish_id": null,
+        "step_id": null,
+        "step_label": null,
+        "since_epoch": null
+      }
+    ]
+  }
 }

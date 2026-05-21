@@ -2,7 +2,8 @@
   "user_id": "default",
   "dietary_restrictions": [],
   "allergies": [
-    "beef"
+    "beef",
+    "lamb"
   ],
   "equipment": [],
   "skill_level": null,
@@ -25,6 +26,14 @@
       "source": "stated_by_user",
       "confidence": 1.0,
       "timestamp": "2026-05-20T22:52:08.488466+00:00"
+    },
+    {
+      "user_id": "default",
+      "field_name": "allergies",
+      "value": "lamb",
+      "source": "stated_by_user",
+      "confidence": 1.0,
+      "timestamp": "2026-05-21T00:03:56.677526+00:00"
     }
   ]
 }

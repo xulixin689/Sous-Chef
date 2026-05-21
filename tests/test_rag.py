@@ -133,7 +133,7 @@ class RagTests(unittest.TestCase):
         rag_events = [event for event in fake_websocket.sent_messages if event["type"] == "rag_results"]
 
         self.assertEqual(len(activity_events), 1)
-        self.assertIn("[RAG] Retrieved 1 chunks from recipes", activity_events[0]["message"])
+        self.assertIn("[RAG] Retrieved 1 recipe chunks", activity_events[0]["message"])
         self.assertEqual(len(rag_events), 1)
         self.assertEqual(rag_events[0]["corpus"], "recipes")
         self.assertEqual(rag_events[0]["results"][0]["title"], "Roast Chicken")
